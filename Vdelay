@@ -1,0 +1,12 @@
+void Vdelay_ms(unsigned time_in_ms);
+void VDelay_us(unsigned time_us){
+   unsigned n_cyc;
+  n_cyc = Clock_MHz()>>2;
+  n_cyc *= time_us>>4;
+  while (n_cyc--) {
+      asm nop;
+      asm nop;
+}
+ }
+
+// to call this funtion just call it from annnny part in your code as Vdelay_ms(1000) or  Vdelay_us(1000)
